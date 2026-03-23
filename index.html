@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Два пончика и чашка кофе | Уютная кофейня</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px; /* чтобы навигация не перекрывала заголовки */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FEF7E8;  /* кремовый фон */
+            color: #3E2A27; /* тёмный шоколад */
+            line-height: 1.5;
+        }
+
+        /* ----- Цветовая палитра (тёплая, коричнево-кремовая) ----- */
+        :root {
+            --cream: #FDF4E3;
+            --light-beige: #FAF0E1;
+            --cappuccino: #D9B48B;
+            --cinnamon: #C17B4C;
+            --espresso: #5C3B2F;
+            --dark-chocolate: #3E2A27;
+            --caramel: #E7B183;
+            --shadow-sm: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 20px 25px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ----- Стили навигации (липкая) ----- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(253, 244, 227, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(193, 123, 76, 0.2);
+            padding: 0.9rem 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.65rem;
+            letter-spacing: -0.3px;
+            color: var(--espresso);
+            background: linear-gradient(135deg, #5C3B2F 0%, #8B5A3C 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            transition: transform 0.2s;
+        }
+        .logo:hover {
+            transform: scale(1.02);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--espresso);
+            font-size: 1rem;
+            transition: 0.25s;
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--cinnamon);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--cinnamon);
+        }
+
+        /* мобильное меню */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            color: var(--espresso);
+            cursor: pointer;
+        }
+
+        /* ----- Основные секции ----- */
+        section {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            flex-wrap: wrap;
+            padding-top: 2rem;
+        }
+
+        .hero-content {
+            flex: 1.2;
+        }
+
+        .hero-badge {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: rgba(193, 123, 76, 0.12);
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            color: var(--cinnamon);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(125deg, #5C3B2F 0%, #A5693A 80%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #5a3e38;
+            max-width: 550px;
+            margin-bottom: 2rem;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--espresso);
+            color: #FEF2E0;
+            padding: 1rem 2.2rem;
+            border-radius: 48px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,215,175,0.3);
+        }
+
+        .btn-primary:hover {
+            background: #7b4a34;
+            transform: translateY(-4px);
+            box-shadow: 0 14px 26px -8px rgba(92, 59, 47, 0.3);
+        }
+
+        .hero-image {
+            flex: 0.9;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 32px;
+            filter: drop-shadow(0 20px 25px -8px rgba(0,0,0,0.15));
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Раздел О компании */
+        .about {
+            background-color: var(--light-beige);
+            border-radius: 48px;
+            margin: 1rem auto;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--cinnamon);
+            border-radius: 3px;
+        }
+
+        .about-grid {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+            font-size: 1.1rem;
+        }
+        .about-text p {
+            margin-bottom: 1.2rem;
+        }
+        .about-img {
+            flex: 0.8;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.4s;
+        }
+        .about-img:hover img {
+            transform: scale(1.03);
+        }
+
+        /* Меню предпросмотра (карточки) */
+        .menu-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 32px;
+            overflow: hidden;
+            flex: 1 1 260px;
+            max-width: 280px;
+            transition: all 0.35s ease;
+            box-shadow: 0 12px 22px -12px rgba(0,0,0,0.08);
+            cursor: default;
+            border: 1px solid rgba(217, 180, 139, 0.25);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 35px -12px rgba(92, 59, 47, 0.2);
+            border-color: var(--cappuccino);
+        }
+
+        .card-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .menu-card:hover .card-img img {
+            transform: scale(1.1);
+        }
+        .card-content {
+            padding: 1.5rem 1.2rem 1.8rem;
+        }
+        .card-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .price {
+            font-weight: 700;
+            color: var(--cinnamon);
+            font-size: 1.3rem;
+            margin: 0.5rem 0;
+        }
+        .desc {
+            font-size: 0.9rem;
+            color: #6b4c40;
+        }
+
+        /* Контакты */
+        .contacts {
+            background: linear-gradient(120deg, #F9EFE2 0%, #FEF7E8 100%);
+            border-radius: 48px;
+        }
+        .contact-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            justify-content: space-between;
+        }
+        .contact-info {
+            flex: 1;
+        }
+        .info-block {
+            margin-bottom: 1.8rem;
+        }
+        .info-block h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .hours-list {
+            list-style: none;
+            margin-top: 0.5rem;
+        }
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            max-width: 260px;
+            padding: 0.3rem 0;
+            border-bottom: 1px dashed rgba(193, 123, 76, 0.3);
+        }
+        .map-placeholder {
+            flex: 1;
+            background: #EEDCCB;
+            border-radius: 32px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s;
+        }
+        .map-placeholder iframe {
+            width: 100%;
+            border-radius: 24px;
+            height: 260px;
+            border: 0;
+        }
+        .address-text {
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid rgba(193, 123, 76, 0.2);
+            color: #7b5a4b;
+            font-size: 0.85rem;
+        }
+
+        /* Адаптивность (мобильная) */
+        @media (max-width: 860px) {
+            .navbar {
+                padding: 0.8rem 1.2rem;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: #FDF4E3;
+                padding: 1rem 0;
+                gap: 1rem;
+                margin-top: 1rem;
+                border-radius: 28px;
+                text-align: center;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero, .about-grid {
+                flex-direction: column;
+            }
+            section {
+                padding: 3rem 1.5rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .menu-card {
+                max-width: 100%;
+            }
+            .contact-wrapper {
+                flex-direction: column;
+            }
+        }
+
+        /* анимация появления при скролле (легкая) */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* кастомный скролл */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F3E9DE;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C17B4C;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">🍩☕ Два пончика и чашка кофе</div>
+        <button class="menu-toggle" id="mobileMenuBtn" aria-label="Меню">☕</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Главная</a></li>
+            <li><a href="#about">О нас</a></li>
+            <li><a href="#menu">Меню</a></li>
+            <li><a href="#contacts">Контакты</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <!-- Hero section -->
+    <section id="home" class="hero fade-up">
+        <div class="hero-content">
+            <div class="hero-badge">Добро пожаловать в уют</div>
+            <h1>Два пончика <br>и идеальный эспрессо</h1>
+            <p>Мы создаём моменты счастья с 2020 года. Свежая выпечка, обжарка премиум-класса и тёплая атмосфера для настоящих гурманов.</p>
+            <a href="#menu" class="btn-primary">Вдохновиться меню →</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://placehold.co/600x500/FAF0E1/5C3B2F?text=☕+🍩+Кофе+и+пончики" alt="Ароматный кофе и пончики" style="background: #E6D5BE; object-fit: cover;">
+        </div>
+    </section>
+
+    <!-- О компании -->
+    <section id="about" class="about fade-up">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2 class="section-title">Наша история</h2>
+                <p>Всё началось с маленькой мечты — превратить утренний ритуал в искусство. Мы, основатели «Два пончика и чашка кофе», верим, что правильный эспрессо и нежный, тающий во рту пончик способны изменить настроение на целый день.</p>
+                <p>С 2020 года мы отбираем зёрна напрямую у фермеров из Эфиопии и Колумбии, а наши кондитеры каждое утро готовят минимум 6 видов пончиков по секретным рецептам. Уютное пространство кофейни стало местом встреч, творчества и настоящего кофейного сообщества.</p>
+                <p>Приходите — у нас всегда есть свободное место за столиком у окна и свежий фильтр-кофе.</p>
+            </div>
+            <div class="about-img">
+                <img src="https://placehold.co/600x450/EEDCCB/5C3B2F?text=Интерьер+кофейни" alt="Интерьер кофейни с уютом">
+            </div>
+        </div>
+    </section>
+
+    <!-- Предварительный просмотр меню (фирменные напитки) -->
+    <section id="menu" class="fade-up">
+        <h2 class="section-title">Фирменные напитки</h2>
+        <p style="margin-bottom: 1rem; font-size: 1.1rem;">Наши бариста создали идеальные сочетания для сладкого настроения</p>
+        <div class="menu-grid">
+            <!-- карточка 1 -->
+            <div class="menu-card">
+                <div class="card-img">
+                    <img src="https://placehold.co/400x300/F3E1CF/8B5A3C?text=Латте+Карамель" alt="Латте Карамель">
+                </div>
+                <div class="card-content">
+                    <h3>Карамельный пончик-латте</h3>
+                    <div class="price">₽ 390</div>
+                    <p class="desc">Нежный латте с солёной карамелью, украшенный мини-пончиком и карамельной крошкой.</p>
+                </div>
+            </div>
+            <!-- карточка 2 -->
+            <div class="menu-card">
+                <div class="card-img">
+                    <img src="https://placehold.co/400x300/F3E1CF/8B5A3C?text=Раф+фисташка" alt="Раф Фисташка">
+                </div>
+                <div class="card-content">
+                    <h3>Фисташковый раф</h3>
+                    <div class="price">₽ 450</div>
+                    <p class="desc">Авторский раф на основе фисташковой пасты, сливок и эспрессо. Подаётся с пончиком-безе.</p>
+                </div>
+            </div>
+            <!-- карточка 3 -->
+            <div class="menu-card">
+                <div class="card-img">
+                    <img src="https://placehold.co/400x300/F3E1CF/8B5A3C?text=Мокко+шоколад" alt="Мокко шоколад">
+                </div>
+                <div class="card-content">
+                    <h3>Шоколадный мокко</h3>
+                    <div class="price">₽ 420</div>
+                    <p class="desc">Горячий шоколад, двойной эспрессо и взбитые сливки. Идеальный дуэт с пончиком «Брауни».</p>
+                </div>
+            </div>
+            <!-- карточка 4 -->
+            <div class="menu-card">
+                <div class="card-img">
+                    <img src="https://placehold.co/400x300/F3E1CF/8B5A3C?text=Холодный+брюле" alt="Холодный брюле">
+                </div>
+                <div class="card-content">
+                    <h3>Брюле колд-брю</h3>
+                    <div class="price">₽ 480</div>
+                    <p class="desc">Холодное томное заваривание, ноты карамелизированного тростника и топпинг «хрустящий пончик».</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты + местоположение -->
+    <section id="contacts" class="contacts fade-up">
+        <h2 class="section-title">Контакты и локация</h2>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <div class="info-block">
+                    <h4>⏰ Часы работы</h4>
+                    <ul class="hours-list">
+                        <li><span>Понедельник — Пятница</span> <span>08:00 – 22:00</span></li>
+                        <li><span>Суббота</span> <span>09:00 – 23:00</span></li>
+                        <li><span>Воскресенье</span> <span>09:00 – 21:00</span></li>
+                        <li><span>☕ Happy hour: 15:00–17:00</span> <span>-15%</span></li>
+                    </ul>
+                </div>
+                <div class="info-block">
+                    <h4>📍 Адрес</h4>
+                    <p>г. Санкт-Петербург, ул. Кофейная, 12<br> (м. Чернышевская, 3 минуты пешком)</p>
+                </div>
+                <div class="info-block">
+                    <h4>📞 Связь с нами</h4>
+                    <p>+7 (812) 123-45-67 <br> welcome@twodonuts.cafe</p>
+                </div>
+            </div>
+            <div class="map-placeholder">
+                <iframe 
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=30.3600%2C59.9311%2C30.3700%2C59.9411&layer=mapnik&marker=59.9361%2C30.3650" 
+                    style="border:0; width:100%; height:240px;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+                <div class="address-text">📍 ул. Кофейная, 12 (карта OpenStreetMap)</div>
+                <p style="margin-top: 12px; font-size: 0.85rem;">Просторная летняя веранда и Wi-Fi</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2025 «Два пончика и чашка кофе» — тепло, аромат и ваши любимые десерты.</p>
+</footer>
+
+<script>
+    // Мобильное меню (бургер)
+    const toggleBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+    }
+    // Закрывать меню после клика по ссылке (на мобильных)
+    const navItems = document.querySelectorAll('.nav-links a');
+    navItems.forEach(link => {
+        link.addEventListener('click', () => {
+            if (navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+            }
+        });
+    });
+
+    // Плавная прокрутка уже есть через CSS scroll-behavior + scroll-padding-top
+    // Дополнительно: анимация fade-up при появлении в зоне видимости
+    const fadeElements = document.querySelectorAll('.fade-up');
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15, rootMargin: "0px 0px -30px 0px" });
+    
+    fadeElements.forEach(el => observer.observe(el));
+    
+    // Принудительно проверить видимость для уже видимых элементов при загрузке
+    window.addEventListener('load', () => {
+        fadeElements.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 100) {
+                el.classList.add('visible');
+                observer.unobserve(el);
+            }
+        });
+    });
+    
+    // для навигации sticky + не перекрывает якоря
+    // scroll-padding-top уже работает, дополнительно не требуется
+</script>
+</body>
+</html>
